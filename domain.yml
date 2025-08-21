@@ -1,0 +1,32 @@
+version: "3.1"
+intents:
+  - greet
+  - ask_course_advice
+  - analyze_my_performance
+  - goodbye
+
+# entities là các thông tin quan trọng bot cần trích xuất (mã môn học)
+entities:
+  - subject_code
+
+# slots là bộ nhớ của bot, dùng để lưu trữ thông tin trích xuất được
+slots:
+  subject_code:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: subject_code
+
+# responses là các câu trả lời mẫu của bot
+responses:
+  utter_greet:
+    - text: "Chào bạn, tôi là chatbot EduAI. Tôi có thể giúp bạn phân tích và đưa ra gợi ý về lộ trình học tập."
+  utter_goodbye:
+    - text: "Tạm biệt! Chúc bạn học tốt."
+  utter_ask_subject_code:
+    - text: "Chắc chắn rồi, bạn muốn tôi tư vấn về môn học nào?"
+
+# actions là các hành động bot có thể thực hiện
+actions:
+  - action_provide_course_recommendation # Đây là hành động tùy chỉnh chúng ta sẽ viết code ở Bước 4
